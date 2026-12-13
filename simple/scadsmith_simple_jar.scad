@@ -5,40 +5,40 @@
 // ================================================================
 
 // SETTINGGS
-{
 // ===== USER SETTINGS (edit these) =====
-RADIUS       = 15;     // container radius in mm
-HEIGHT       = 40;     // body height in mm
-WALL         = 2;      // wall thickness in mm
-FLOOR        = 2;      // solid base thickness (mm)
+RADIUS       = 35;    // container radius in mm
+HEIGHT       = 100;   // body height in mm
+WALL         = 2;     // wall thickness in mm
+FLOOR        = 2;     // solid base thickness (mm)
 LID_H        = 3;     // lid total height in mm
-RIM          = 0;      // lid rim overlap beyond body in mm
+RIM          = 0;     // lid rim overlap beyond body in mm
 
 // ===== LID HOLE =====
-LID_HOLE_R   = 8;     // radius of the lid hole (mm)
+LID_HOLE_R   = 0;     // radius of the lid hole (mm)
 LID_HOLE_X   = 0;     // X offset from lid center (mm)
-LID_HOLE_Y   = -15;   // Y offset from lid center (mm)
+LID_HOLE_Y   = 0;   // Y offset from lid center (mm)
 
 // ===== SIDE HOLE =====
-SIDE_HOLE_R    = 6;   // radius of the side hole (mm)
-SIDE_HOLE_Z    = 40;  // height on body, mm from bottom
-SIDE_HOLE_ANGLE= 180; // angle around Z: 0=+X, 90=+Y, 180=-X, 270=-Y
+SIDE_HOLE_R    = 0;   // radius of the side hole (mm)
+SIDE_HOLE_Z    = 0;  // height on body, mm from bottom
+SIDE_HOLE_ANGLE= 0; // angle around Z: 0=+X, 90=+Y, 180=-X, 270=-Y
 
 // ===== PATTERN =====
-ROWS           = 6;   // number of rows of diamonds
-COLS_PER_ROW   = 24;  // diamonds per row (around circumference)
-ELEMENT_SIZE   = 8;   // edge length of each diamond (mm)
-ELEMENT_DEPTH = .5; // how far the pattern protrudes outward (mm)
+ROWS           = 10;   // number of rows of diamonds
+COLS_PER_ROW   = 80;   // diamonds per row (around circumference)
+ELEMENT_SIZE   = 10;   // edge length of each diamond (mm)
+ELEMENT_DEPTH = .5;    // how far the pattern protrudes outward (mm)
 
 // ===== DECORATIVE BANDS =====
-BAND_H        = 0;    // height of top/bottom bands (mm)
-BAND_DEPTH  = 1.5;   // how far bands protrude beyond body radius (mm)
+BAND_H        = 2;    // height of top/bottom bands (mm)
+BAND_DEPTH  = 1.5;    // how far bands protrude beyond body radius (mm)
+PATTERN_Z0     = 12;  // margin from bottom before pattern starts
 
 // ===== PRINT CONTROL =====
 PRINT_PART    = "both";  // "body", "lid", or "both"
 
+{
 // ===== DERIVED VALUES =====
-PATTERN_Z0     = 12;  // margin from bottom before pattern starts
 ROW_SPACING    = (HEIGHT - 2 * PATTERN_Z0) / ROWS;
 SEG            = 360.0 / COLS_PER_ROW; // angular step per element
 LID_OFFSET_X   = 2*RADIUS + BAND_DEPTH + RIM + 10;  // preview gap between body and lid
@@ -126,7 +126,7 @@ module lid_part() {
 // ================================================================
 module diamond_pattern() {
     for (row = [0 : ROWS - 1]) {
-        pos_z = (PATTERN_Z0 / 2) + 2.5 +  1.5 * row * ROW_SPACING;
+        pos_z = (PATTERN_Z0 / 2) + 2.5 + 1 * (row + .5) * (ROW_SPACING );
         offset = (row % 2 == 1) ? SEG / 2.0 : 0;
 
         for (col = [0 : COLS_PER_ROW - 1]) {

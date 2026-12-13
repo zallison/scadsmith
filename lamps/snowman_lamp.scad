@@ -34,6 +34,9 @@
 //  notch is at the back (-Y).
 // ============================================================================
 
+use <../lib/led001_base.scad>
+use <../lib/placements.scad>
+
 /* [Part selection] */
 // Which part to render/export
 part = "assembly"; // [assembly, body, base, print, preview_with_puck, section]
@@ -84,9 +87,8 @@ eps = 0.01;
 // ---------------------------------------------------------------------------
 // Derived geometry
 // ---------------------------------------------------------------------------
-pocket_d  = puck_d + 2 * fit_clearance;   // 60.8 with defaults
+pocket_d  = led001_pocket_d(puck_d, fit_clearance);   // 60.8 with defaults
 cup_od    = 68;                            // base cup outer diameter
-base_wall = (cup_od - pocket_d) / 2;      // ~3.6 mm cup wall
 
 // Snowman spheres: bottom truncated flat at z=0 (the chamber opening).
 r1 = 48;  z1 = 34;                        // bottom sphere, cut at z=0
@@ -141,13 +143,12 @@ module snowman_body() {
         // aimed through the outer surface point at pin_z so the bore always
         // pierces the wall cleanly.
         if (pin_holes)
-            for (i = [0 : pin_count - 1])
-                rotate([0, 0, i * 360 / pin_count])
-                    translate([0,
-                               sqrt(r1 * r1 - (z1 - pin_z) * (z1 - pin_z)),
-                               pin_z])
-                        rotate([-(90 + pin_tilt), 0, 0])
-                            cylinder(d = pin_d, h = 40, center = true);
+            ring(pin_count,
+                 sqrt(r1 * r1 - (z1 - pin_z) * (z1 - pin_z)),
+                 pin_z,
+                 90)
+                rotate([0, 90 + pin_tilt, 0])
+                    cylinder(d = pin_d, h = 40, center = true);
         // recessed snowflake glow spots (faint unlit, brighter when lit)
         if (flakes) snowflake_spots();
     }
@@ -208,16 +209,12 @@ module hat() {
 }
 
 // Base cup: puck pocket opens upward, cable notch through the back wall.
+// Geometry lives in lib/led001_base.scad (reusable across LED-001 lamps).
 module base_cup() {
-    difference() {
-        cylinder(d = cup_od, h = base_h);
-        // pocket (opens upward at z = base_h)
-        translate([0, 0, base_h - pocket_depth])
-            cylinder(d = pocket_d, h = pocket_depth + eps);
-        // cable notch: from the pocket floor up, through the back wall (-Y)
-        translate([-cable_slot_w / 2, -cup_od / 2 - 1, base_h - pocket_depth])
-            cube([cable_slot_w, base_wall + 4, cable_slot_h]);
-    }
+    led001_base(puck_d = puck_d, fit_clearance = fit_clearance,
+                base_h = base_h, pocket_depth = pocket_depth,
+                cup_od = cup_od,
+                cable_w = cable_slot_w, cable_h = cable_slot_h);
 }
 
 // One 6-fold snowflake as a 2D profile: hub, six spokes, side twigs.

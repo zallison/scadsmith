@@ -51,3 +51,32 @@ project.
   Mounts flush in a cutout of `(BW + cutout_clear) x (BD + cutout_clear)` mm;
   the room-side brim (when `brim_on`) is screwed down around the cutout.
   The file echoes cutout size, screw-hole layout, and piece counts at render.
+
+### `snowflake_words/` — Words spelled with procedural snowflakes
+
+- **File:** `snowflake_words/snowflake_words.scad`
+- Spells any word as clusters of six-armed snowflakes: each ON pixel of an
+  embedded 5x7 font becomes one seeded snowflake, so the same word always
+  grows the same arrangement.
+- **Settings:** `word` (A–Z, 0–9, spaces; case-insensitive), `seed`, `arms`,
+  `branches`, `flake_fill`, `jitter`, `cell`, `char_gap`, `thickness`,
+  `centered`.
+- Prints flat as extruded relief, no supports; brim advised. Echoes flake
+  count and size; unknown characters are skipped with a warning. Uses
+  `rands()` for seeding (needs OpenSCAD 2021.01 or newer).
+
+### `snowflakes/` — Seeded snowflake ornaments
+
+- **File:** `snowflakes/seeded_snowflake.scad`
+- Grows unique, flat, FDM-printable snowflake ornaments: a hex hub, tapered
+  spines and seeded side branches with optional sub-branches, so every seed
+  gives a different flake while the same seed always reproduces the identical
+  one (pure `rands()`, no libraries, no time).
+- **Selector:** `part` — `"single"` (one flake) or `"plate"` (a bed of
+  `plate_count` unique flakes, seeds `seed`..`seed+plate_count-1`).
+- **Settings:** `seed`, `n_arms` (fixed count >= 3, default 6, or the word
+  `"random"` for a seeded 4..12 draw per flake), `mirror_sides`,
+  `hang_style` (`"loop"` | `"hole"`), `plate_count`, `thickness`,
+  `min_width`.
+- Prints flat on the bed, no supports; brim advised for large diameters.
+  Echoes the chosen arm count (and per-flake counts in plate mode) at render.

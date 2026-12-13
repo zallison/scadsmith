@@ -1,0 +1,76 @@
+// ============================================================
+// Shared parameters & modules - lamps for the Bambu Lab
+// LED Lamp Kit 001 (MH001) puck light.
+//
+// Puck: D59 x 8 mm, 5 V / 3 W warm white, 1.5 m USB cable
+// with inline switch. Mount style: press-fit pocket + snap lip.
+// ============================================================
+
+// --- Hardware ---
+puck_d       = 59;
+puck_h       = 8;
+
+// --- Pocket / snap lip ---
+fit          = 0.4;                 // diametral print clearance
+pocket_d     = puck_d + fit;        // 59.4
+pocket_depth = puck_h + 0.6;        // 8.6  (axial room behind lip)
+lip_h        = 1.2;                 // throat height
+lip_overhang = 0.9;                 // radial snap interference
+throat_d     = puck_d - 2*lip_overhang;  // 57.2
+mouth_ch     = 1.0;                 // lead-in chamfer height
+
+// --- Cable & vents (radial slots through the pocket wall) ---
+cable_w      = 7;
+cable_h      = 4;
+cable_z      = 1.0;                 // notch start above mouth face
+vent_w       = 12;
+vent_h       = 3;
+vent_angle   = 180;                 // vents opposite the cable notch
+slot_len     = 70;                  // slot length from pocket axis
+
+// Cavity runs lip_h + pocket_depth from the mouth face
+cavity_depth = lip_h + pocket_depth; // 9.8
+
+$fn = 96;
+
+// ------------------------------------------------------------
+// puck_cavity(): void for the puck.
+// Origin = mouth (insertion) face, cavity extends in +Z.
+// Cable notch exits toward +X, vents toward vent_angle.
+//
+//   difference() { host_body(); puck_cavity(); }
+//
+// Seated puck occupies z = lip_h .. lip_h + puck_h.
+// ------------------------------------------------------------
+module puck_cavity() {
+    union() {
+        // lead-in chamfer at the mouth
+        cylinder(d1 = pocket_d + 2, d2 = throat_d, h = mouth_ch);
+        // snap throat
+        translate([0, 0, mouth_ch])
+            cylinder(d = throat_d, h = lip_h - mouth_ch + 0.01);
+        // pocket
+        translate([0, 0, lip_h])
+            cylinder(d = pocket_d, h = pocket_depth);
+        // cable notch (radial, +X)
+        translate([0, -cable_w/2, lip_h + cable_z])
+            cube([slot_len, cable_w, cable_h]);
+        // vent slots (radial, vent_angle)
+        rotate([0, 0, vent_angle])
+            translate([0, -vent_w/2, lip_h + (pocket_depth - vent_h)/2])
+                cube([slot_len, vent_w, vent_h]);
+    }
+}
+
+// Ghost puck - preview aid only. STL exports never set
+// show_ghost, so this is never part of an exported part.
+module ghost_puck() {
+    color("limegreen", 0.6)
+        translate([0, 0, lip_h]) cylinder(d = puck_d, h = puck_h);
+}
+
+module ghost_cable() {
+    color("gray", 0.6)
+        translate([puck_d/2 - 3, 0, lip_h + cable_z + cable_h/2])
+            rotate([0, 90, 0]) cylinder(d = 3.5, h = slot_len);
+}
