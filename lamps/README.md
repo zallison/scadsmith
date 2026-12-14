@@ -17,7 +17,9 @@ self-tapping screws and adhesive pad are **not** used.
 
 - bore Ø59.4 × 8.6 deep (0.4 mm diametral clearance)
 - snap throat Ø57.2 → 0.9 mm interference per side; 1.0 mm lead-in chamfer
-- cable notch 7 × 4 mm at +X; vent slot 12 × 3 mm at 180°
+- cable notch 7 × 4 mm at +X; vent ring of 12 × 3 mm pill slots every
+  45° (`vent_every`, cable sector skipped; `vent_every = 0` → single
+  vent at 180°, `vent_round = false` → square slot ends)
 - pocket mouth at the insertion face; cavity runs 9.8 mm from the mouth
 
 ## Print settings
