@@ -13,6 +13,15 @@
 //  rands(0, 1, RN, seed), indexed deterministically, so the same seed
 //  always reproduces the identical flake. No libraries, no time.
 //
+//  SEED
+//    seed is a fixed number (>= 1) or the word "random". With "random" each
+//    render draws ONE fresh integer seed, 1..10000, from an unseeded rands()
+//    call — non-deterministic per render, by design. The drawn seed is echoed
+//    loudly (single mode: the number; plate mode: the base seed and the
+//    per-flake seed list) so it can be pinned later: geometry depends only on
+//    the numeric seed, so re-rendering with -D seed=<echoed value> reproduces
+//    the identical flake / STL bytes.
+//
 //  ARM COUNT
 //    n_arms is either a fixed number (>= 3; default 6) or the word "random".
 //    With "random" every flake draws its arm count uniformly from 4..12
@@ -51,6 +60,8 @@
 //    openscad -D 'seed=7' -o flake7.stl seeded_snowflake.scad
 //    openscad -D 'n_arms=8' -D 'mirror_sides=false' -o alt.stl seeded_snowflake.scad
 //    openscad -D 'n_arms="random"' -D 'seed=7' -o flake7_random.stl seeded_snowflake.scad
+//    openscad -D 'seed="random"' -o random.stl seeded_snowflake.scad
+//      (echoes the drawn seed; pin it with -D seed=<N> to reproduce)
 //    openscad -D 'hang_style="hole"' -o hole.stl seeded_snowflake.scad
 //    openscad -D 'part="plate"' -D 'plate_count=4' -o plate.stl seeded_snowflake.scad
 //    PNG (full CGAL render, top view):
@@ -63,7 +74,9 @@ $fs = 0.4;
 
 // ------------------------------ user parameters ------------------------------
 /* [Snowflake] */
-seed      = 42;                // any number; same seed = identical flake
+seed      = 42;                // fixed number (>= 1), or "random" for a
+                               // fresh 1..10000 seed each render, echoed
+                               // for pinning (see SEED above)
 n_arms    = 6;                 // fixed count (>= 3), or the word "random"
                                // for a seeded 4..12 draw (see ARM COUNT)
 diameter  = 80;         // flake tip-to-tip diameter, mm
@@ -102,6 +115,16 @@ plate_gap   = 6;         // clear space between flake bounding boxes, mm
 // ------------------------------ derived ------------------------------
 RN = 512;                       // fixed random-vector size (never indexed OOB)
 ARM_DRAW_IDX = 11;              // stream slot reserved for the "random" arm draw
+SEED_LO = 1;                    // "random" seed draw range, inclusive
+SEED_HI = 10000;
+// seed = "random": one fresh integer per render, from an UNSEEDED rands()
+// call (non-deterministic by design). Evaluated exactly once per render and
+// echoed, so the draw can be pinned later with -D seed=<N>. rands(0, 1)
+// values lie in [0, 1); min() is belt-and-braces against an inclusive bound.
+seed_eff = seed == "random"
+           ? SEED_LO + min(SEED_HI - SEED_LO,
+                           floor(rands(0, 1, 1)[0] * (SEED_HI - SEED_LO + 1)))
+           : seed;
 r  = diameter / 2;
 hub_r = max(2 * min_width, diameter * 0.07);
 spine_w = max(min_width, diameter * 0.04);
@@ -110,6 +133,8 @@ bmax = max(branch_min, branch_max);
 loop_id_eff = min(loop_id, loop_od - 2 * min_width); // keep ring wall printable
 hole_d_eff  = max(min_width, min(hole_d, 2 * (hub_r - 1.2 * min_width)));
 
+assert(seed == "random" || (is_num(seed) && seed >= 1 && seed == floor(seed)),
+       "seed must be a number >= 1, or the word \"random\"");
 assert(n_arms == "random" || (is_num(n_arms) && n_arms >= 3),
        "n_arms must be a number >= 3, or the word \"random\"");
 assert(thickness > 0, "thickness must be > 0");
@@ -225,19 +250,27 @@ module plate() {
         ri_ = floor(i / cols);
         translate([(ci - (cols - 1) / 2) * pitch,
                    (ri_ - (rows - 1) / 2) * pitch])
-            flake_2d(seed + i);
+            flake_2d(seed_eff + i);
     }
 }
 
-echo(str("seeded_snowflake: seed=", seed, "  n_arms=",
-         (part == "plate" ? n_arms : arms_for_seed(seed)),
+// Loud seed report: geometry depends only on the numeric seed, so the
+// echoed effective seed pins the render — re-run with -D seed=<N> for
+// identical bytes. In "random" mode the echo is the only record of the draw.
+if (seed == "random")
+    echo(str("seeded_snowflake: RANDOM seed drawn this render = ", seed_eff,
+             "   pin with: -D seed=", seed_eff));
+echo(str("seeded_snowflake: seed=", seed_eff, " (setting: ", seed, ")",
+         "  n_arms=",
+         (part == "plate" ? n_arms : arms_for_seed(seed_eff)),
          "  mirror_sides=", mirror_sides, "  hang_style=", hang_style,
          "  min_width=", min_width, "  thickness=", thickness));
 if (part == "plate")
     echo(str("seeded_snowflake: plate of ", plate_count,
-             " flakes, seeds ", seed, "..", seed + plate_count - 1,
+             " flakes, base seed ", seed_eff,
+             ", per-flake seeds ", [for (i = [0 : plate_count - 1]) seed_eff + i],
              ", arms per flake: ",
-             [for (i = [0 : plate_count - 1]) arms_for_seed(seed + i)],
+             [for (i = [0 : plate_count - 1]) arms_for_seed(seed_eff + i)],
              ", bed ", cols * pitch, " x ", rows * pitch, " mm"));
 else
     echo(str("seeded_snowflake: flake ", diameter, " mm across x ",
@@ -246,4 +279,4 @@ else
 if (part == "plate")
     linear_extrude(height = thickness) plate();
 else
-    linear_extrude(height = thickness) flake_2d(seed);
+    linear_extrude(height = thickness) flake_2d(seed_eff);
