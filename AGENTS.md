@@ -55,12 +55,26 @@ project.
 ### `snowflake_words/` — Words spelled with procedural snowflakes
 
 - **File:** `snowflake_words/snowflake_words.scad`
-- Spells any word as clusters of six-armed snowflakes: each ON pixel of an
-  embedded 5x7 font becomes one seeded snowflake, so the same word always
-  grows the same arrangement.
-- **Settings:** `word` (A–Z, 0–9, spaces; case-insensitive), `seed`, `arms`,
-  `branches`, `flake_fill`, `jitter`, `cell`, `char_gap`, `thickness`,
-  `centered`.
+- **Makefile:** `make -C snowflake_words text="Holidays" arms="random"`
+  renders `Holidays.stl`; `make png text=...` for a preview, `make clean`
+  removes outputs. Knobs mirror the .scad settings (`text` maps to `word`);
+  unpassed knobs keep file defaults.
+- Spells any word as clusters of snowflakes: each ON pixel of an embedded
+  5x7 font becomes one seeded dendritic flake — the generator core is
+  duplicated from `snowflakes/seeded_snowflake.scad` (repo rule: no
+  cross-project includes), scaled and radially clamped to the letter cell
+  so letters stay legible. Every flake is a different design: seeded arm
+  count, side-branch count/angles/lengths, probabilistic sub-branches and a
+  whole-flake spin; the same word + seed reproduces the identical word.
+- Link bars join every ON pixel to its ON 8-neighbours centre-to-centre
+  (knob `link_width`, 0 = `min_width`), so each letter prints as exactly one
+  connected piece for any seed; the render echo's `isolated=` count flags
+  pixels that could never be linked.
+- **Settings:** `word` (A–Z, 0–9, spaces; case-insensitive), `seed`,
+  `arms` (fixed count >= 3, default 6, or the word `"random"` for a seeded
+  4..12 draw per flake), `branch_min`/`branch_max`, `branch_angle`,
+  `branch_len`, `length_taper`, `sub_prob`, `max_depth`, `flake_fill`,
+  `min_width`, `link_width`, `cell`, `char_gap`, `thickness`, `centered`.
 - Prints flat as extruded relief, no supports; brim advised. Echoes flake
   count and size; unknown characters are skipped with a warning. Uses
   `rands()` for seeding (needs OpenSCAD 2021.01 or newer).
@@ -74,8 +88,9 @@ project.
   one (pure `rands()`, no libraries, no time).
 - **Selector:** `part` — `"single"` (one flake) or `"plate"` (a bed of
   `plate_count` unique flakes, seeds `seed`..`seed+plate_count-1`).
-- **Settings:** `seed`, `n_arms` (fixed count >= 3, default 6, or the word
-  `"random"` for a seeded 4..12 draw per flake), `mirror_sides`,
+- **Settings:** `seed` (fixed number or `"random"` for a fresh random seed
+  each render, echoed for pinning), `n_arms` (fixed count >= 3, default 6,
+  or the word `"random"` for a seeded 4..12 draw per flake), `mirror_sides`,
   `hang_style` (`"loop"` | `"hole"`), `plate_count`, `thickness`,
   `min_width`.
 - Prints flat on the bed, no supports; brim advised for large diameters.
