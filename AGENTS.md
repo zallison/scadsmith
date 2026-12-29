@@ -95,3 +95,42 @@ project.
   `min_width`.
 - Prints flat on the bed, no supports; brim advised for large diameters.
   Echoes the chosen arm count (and per-flake counts in plate mode) at render.
+
+### `bricks/` — LEGO-compatible brick
+
+- **File:** `bricks/lego_brick.scad`
+- Parametric LEGO-compatible brick: footprint chosen in whole studs
+  (`studs_w` × `studs_l`), and `height` in whole-brick multiples — 0 = flat
+  plate (3.2 mm), 1 = one standard brick (9.6 mm, the default), 2 = two
+  bricks (19.2 mm). One stud per cell on an 8.0 mm pitch grid, with a matching
+  recess under every stud, so any two bricks couple together the way real
+  LEGO does.
+- **Footprint shape:** `shape` = `"rect"` (the usual rectangular stud grid),
+  `"poly"` (a regular `poly_sides`-gon, point along the long axis, centred,
+  sized to fit inside the stud footprint — bounded by the shorter side, so the
+  long axis can have empty ends), or `"circle"` (a centred circle of radius half
+  the shorter side, so it fits inside the stud footprint). For `"poly"`/`"circle"`
+  only the studs whose whole circle lies `edge_gap` (default 0.5 mm) inside the
+  footprint edge are kept; the rest and their underside recesses are dropped, so
+  stacking still couples. A narrow brick can end up with zero kept studs — the
+  render echoes the kept count and warns when it is 0 (lower `edge_gap`, raise
+  `poly_sides`, or use a bigger brick).
+- **Top face:** `stud_top` takes the same `"off"` / `"out"` / `"in"` options as
+  the side faces: `"out"` (default) stands one stud up per kept cell, `"in"`
+  cuts one recessed socket into the top face per kept cell, `"off"` leaves a
+  flat top. The top sockets reuse the underside-recess diameter and depth, so
+  on a body shorter than twice the recess depth (a plate) they break through
+  into the recesses — the render echoes a note when that happens.
+- **Optional side features:** `stud_front` / `stud_back` / `stud_left` /
+  `stud_right` each take `"off"` / `"out"` (a row of horizontal studs
+  protruding from that face) / `"in"` (a row of recessed sockets cut into
+  that face), one per stud cell. They attach to the rectangular footprint's
+  axis-aligned faces, so they apply to `shape = "rect"` only and are ignored
+  (with a note) on `"poly"`/`"circle"`. `side_stud_dia = 0` auto-sizes to the
+  LEGO stud dia clamped to the face height — a 1-plate (3.2 mm) gets 3.2 mm
+  features, a brick gets the full 4.8 mm — so they never hang past the top or
+  bottom; set it explicitly to override.
+- Prints bottom-face-down, no supports; the underside recesses are short
+  (~5 mm) bridges. Tune `fit` (per-side clearance) if bricks bind or sit
+  loose. Echoes body size, polygon/circle size, kept-stud count, and side-stud
+  settings at render.
