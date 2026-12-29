@@ -8,6 +8,28 @@ to a commit; project folders are independent (see `AGENTS.md`).
 
 ### Added
 
+- **`elephant/`** — new project: `cartoony_elephant.scad`, a chubby cartoon
+  elephant figurine built entirely from spheres and capsule hulls so the
+  export is one watertight solid: big head, big flat ears (`ear_flare` /
+  `ear_tilt`), a trunk that hangs and curls forward (`trunk_curl`), stubby
+  legs with flat soles and toe nails, optional tusks and a tufted tail.
+  Prints standing on four feet cut flat at Z = 0; brim plus supports under
+  the belly. `cartoony_elephant.stl` rendered from the defaults (binary,
+  verified closed manifold).
+- **`README.md`** — top-level README: project tour, usage (GUI, `-D`
+  overrides, Makefile), conventions and license.
+- **`LICENSE`** — GNU General Public License v3.0.
+- **Per-folder `README.md` files** — one for each project subdirectory
+  (`bricks/`, `elephant/`, `lib/`, `nameplate/`, `simple/`,
+  `snowflake_words/`, `snowflakes/`, `snowman/`, `vent/`): files, knobs and
+  print notes; `lamps/` and `xbox-stand/` already carry their own.
+- **`simple/simple_box.scad`** — new model: a plain rectangular box with a
+  slip-over lid. Hollow shell body (`BOX_W` × `BOX_L` × `HEIGHT`, `WALL`,
+  `FLOOR`); the lid is a plate whose skirt ring drops over the body's
+  outside (`LID_RIM` overhang per side, `LID_FIT` per-side clearance,
+  `LID_SKIRT` overlap depth); `PRINT_PART` = `"body"` / `"lid"` / `"both"`.
+  Prints support-free: body upright, lid plate-down with the skirt standing
+  up and flipped over the body in use; tune `LID_FIT` if tight or loose.
 - **`bricks/`** — new project: `lego_brick.scad`, a parametric
   LEGO-compatible brick. Footprint is chosen in whole studs
   (`studs_w` × `studs_l`) and height in whole-brick multiples (0 = flat
@@ -29,9 +51,29 @@ to a commit; project folders are independent (see `AGENTS.md`).
 - **`snowflake_words/sarah_snowflake_words.stl`** — STL rendered from the
   current defaults (`word = "SARAH"`, `seed = 42`), alongside the existing
   `Holidays.stl` and `snowflake_words.stl` renders.
+- **`bricks/` renders** — `lego_brick.png` / `.stl` (default rect brick)
+  plus the `plate`, `poly` and `circle` footprint variants, each STL with a
+  paired PNG preview.
+- **`lamps/stl/` snowman lamp renders** — `snowman_lamp_body`,
+  `snowman_lamp_base` and `snowman_lamp_print` STL+PNG (the `body` / `base` /
+  `print` selectors of `snowman_lamp.scad`).
+- **`snowman/` renders** — `snowman_body`, `snowman_base` and `snowman_print`
+  STL+PNG from the earlier three-part lamp.
+- **`nameplate/` renders** — `nameplate_starfont` (default message "Emi")
+  and `nameplate_starfont_leia` ("Leia"), STL+PNG each.
+- **`snowflakes/` renders** — `seeded_snowflake` (default plate bed of 9
+  flakes, `seed = 42`) and `seeded_snowflake_single`, STL+PNG each.
+- **`simple/` box renders** — `simple_box_body` and `simple_box_lid` STL+PNG.
+- **`vent/` renders** — `ceiling_vent` (default left/down/right layout) and
+  `ceiling_vent_4down` (all slots `down`), STL+PNG each.
 
 ### Changed
 
+- **`AGENTS.md`** — documents the new `simple/simple_box.scad` model: shell
+  and slip-over-lid knobs, print orientation; the `simple/` section now
+  covers both the jar and the box.
+- **`AGENTS.md`** — documents the new `elephant/` project: file path, the
+  ear/trunk/extra knobs and print notes.
 - **`AGENTS.md`** — documents the new `bricks/` project: file path, stud/
   height model, footprint shapes and the edge-aware stud filter, `stud_top`
   options, side-feature knobs and their auto-sizing, and print/tuning notes.

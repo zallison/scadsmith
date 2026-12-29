@@ -29,12 +29,17 @@ project.
 - Prints upright, no supports; use a brim on the body. White/natural PLA
   glows best; lower `wall`/`glow_wall` toward 1.2 for more light transmission.
 
-### `simple/` — Circular jar with lid
+### `simple/` — Jar and box with lid
 
 - **File:** `simple/scadsmith_simple_jar.scad`
 - Parametric circular container with lid: diamond-pattern wall, optional side
   hole, optional hole in the lid.
-- **Selector:** `PRINT_PART` — `"body"`, `"lid"`, or `"both"`.
+- **File:** `simple/simple_box.scad` — plain rectangular box with a slip-over
+  lid: hollow shell body (`BOX_W` × `BOX_L` × `HEIGHT`, `WALL`, `FLOOR`); the
+  lid is a plate whose skirt ring drops over the body's outside (`LID_RIM`
+  overhang per side, `LID_FIT` clearance, `LID_SKIRT` depth). The lid prints
+  plate-down with the skirt up and flips over the body in use.
+- **Selector:** `PRINT_PART` — `"body"`, `"lid"`, or `"both"` (both files).
 - Size via `RADIUS`, `HEIGHT`, `WALL`, `FLOOR`; pattern via `ROWS`,
   `COLS_PER_ROW`, `ELEMENT_SIZE`; holes via `LID_HOLE_*` / `SIDE_HOLE_*`.
 
@@ -134,3 +139,19 @@ project.
   (~5 mm) bridges. Tune `fit` (per-side clearance) if bricks bind or sit
   loose. Echoes body size, polygon/circle size, kept-stud count, and side-stud
   settings at render.
+
+### `elephant/` — Cartoony elephant figurine
+
+- **File:** `elephant/cartoony_elephant.scad`
+- Chubby cartoon elephant built entirely from spheres and capsule hulls, so
+  the export is one watertight solid: big head, big flat ears, a trunk that
+  hangs down and curls forward (quadratic Bezier chain of hull'd spheres),
+  stubby legs with flat soles and toe nails, plus optional tusks and a
+  tufted tail.
+- **Settings:** `body_r` / `head_r` / `leg_r` and the body scale factors;
+  `ear_*` (`ear_flare` / `ear_tilt` swing and lean the ears);
+  `trunk_base_r` / `trunk_tip_r` / `trunk_curl` (0 hangs straight down,
+  1 curls the tip forward); `with_tusks` / `with_toenails` / `with_tail`
+  toggles.
+- Prints standing on four flat feet cut at Z = 0: brim on the feet, supports
+  under the belly. The render echoes the approximate overall size.
