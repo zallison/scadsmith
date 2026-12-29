@@ -65,7 +65,7 @@ $fa = 4;
 $fs = 0.4;
 
 /* [Word] */
-word = "Holidays";      // any mix of A-Z, 0-9 and spaces
+word = "SARAH";      // any mix of A-Z, 0-9 and spaces
 seed = 42;              // change for a different flake arrangement
 
 /* [Flakes] */
