@@ -35,3 +35,8 @@ Print bottom-face-down, no supports; the underside recesses are short
 (increase it, 0.15–0.25) or sit loose (decrease it, 0.05). White or natural
 PLA looks most LEGO-like. The render echoes body size, polygon/circle size,
 kept-stud count and side-stud settings.
+
+Printer fit data point: on the tested printer, an X-Y contour compensation of
++0.2 mm and an X-Y hole compensation of -0.1 mm (slicer precision settings,
+e.g. Bambu Studio) gave a good fit with real LEGO. Printer-specific —
+re-measure on your own printer.

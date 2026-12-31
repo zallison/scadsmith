@@ -139,6 +139,10 @@ project.
   (~5 mm) bridges. Tune `fit` (per-side clearance) if bricks bind or sit
   loose. Echoes body size, polygon/circle size, kept-stud count, and side-stud
   settings at render.
+- Verified printer-fit data point: an X-Y contour compensation of +0.2 mm and
+  an X-Y hole compensation of -0.1 mm (slicer precision settings, e.g. Bambu
+  Studio) gave a good fit with real LEGO on the tested printer; printer-
+  specific, so re-measure on your own printer.
 
 ### `elephant/` — Cartoony elephant figurine
 

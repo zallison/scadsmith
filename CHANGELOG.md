@@ -101,3 +101,8 @@ to a commit; project folders are independent (see `AGENTS.md`).
   `"Holidays"` to `"SARAH"`; `seed` and all other knobs unchanged. Side
   effect: a bare `make` (no `text=`) now renders SARAH into
   `snowflake_words.stl`; pass `text=` (or `-D word=`) to choose the word.
+- **`bricks/`** — recorded a verified printer-fit data point in the `.scad`
+  header, README and AGENTS entry: an X-Y contour compensation of +0.2 mm and
+  an X-Y hole compensation of -0.1 mm (slicer precision settings, e.g. Bambu
+  Studio) gave a good fit with real LEGO on the tested printer; printer-
+  specific, so re-measure on your own printer.

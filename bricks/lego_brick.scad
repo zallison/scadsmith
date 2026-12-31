@@ -58,6 +58,10 @@
 //  TUNING
 //    - `fit` is the per-side clearance.  If bricks bind, increase it
 //      (0.15–0.25); if loose, decrease it (0.05).
+//    - Printer fit data point: on the tested printer, an X-Y contour
+//      compensation of +0.2 mm and an X-Y hole compensation of -0.1 mm
+//      (slicer precision settings, e.g. Bambu Studio) gave a good fit with
+//      real LEGO.  Printer-specific — re-measure on your own printer.
 //    - `edge_gap` is the minimum clearance between a kept stud's surface and
 //      the polygon/circle edge; raise it to pull studs further from the rim.
 //    - `stud_h` / `stud_dia` / `pitch` follow the LEGO standard; change them
