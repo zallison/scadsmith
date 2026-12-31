@@ -66,9 +66,29 @@ to a commit; project folders are independent (see `AGENTS.md`).
 - **`simple/` box renders** — `simple_box_body` and `simple_box_lid` STL+PNG.
 - **`vent/` renders** — `ceiling_vent` (default left/down/right layout) and
   `ceiling_vent_4down` (all slots `down`), STL+PNG each.
+- **`elephant/` renders** — `cartoony_elephant.png` (front-3/4) and
+  `cartoony_elephant_side.png`, preview renders of the default model.
 
 ### Changed
 
+- **`elephant/cartoony_elephant.scad`** — refined toward a more natural,
+  less "stick figure" look: the body is now a hull of chest/belly/rump/hip
+  spheres (belly bulges low) instead of a plain ellipsoid, a neck hull blends
+  the head into the body (no sphere-on-sphere crease), and the legs grow out
+  of hip spheres that are part of the body hull — the leg hull is tangent to
+  the hip sphere, so the thigh-to-body transition is one smooth surface with
+  no visible step. Feet now cut to real flat soles (~9.8 mm across) via a new
+  `foot_sink` knob — previously they touched Z = 0 at a single point; the toe
+  nails now reach Z = 0 and are cut flat with the feet so every toe sits on
+  the bed instead of hanging as an overhang. The head is now an egg (cranium
+  hulled with a muzzle mass) instead of a plain sphere, the eyes are shallow
+  oval domes set into it rather than protruding balls, and the ears sit on
+  the head's forward-upper sides, ahead of the chest's bulk, so they hang as
+  free flaps framing the face instead of merging into the body, and each
+  ear's outer face is scooped slightly concave (new `ear_concave` knob,
+  0 = flat) so they read like real ears. STL re-rendered from the defaults
+  (binary, verified closed manifold; ~61 × 87 × 62 mm); the elephant README
+  and AGENTS entry updated to match.
 - **`AGENTS.md`** — documents the new `simple/simple_box.scad` model: shell
   and slip-over-lid knobs, print orientation; the `simple/` section now
   covers both the jar and the box.

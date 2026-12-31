@@ -144,14 +144,23 @@ project.
 
 - **File:** `elephant/cartoony_elephant.scad`
 - Chubby cartoon elephant built entirely from spheres and capsule hulls, so
-  the export is one watertight solid: big head, big flat ears, a trunk that
-  hangs down and curls forward (quadratic Bezier chain of hull'd spheres),
-  stubby legs with flat soles and toe nails, plus optional tusks and a
+  the export is one watertight solid: an organic body (hull of chest/belly/
+  rump/hip spheres, belly bulging low), an egg-shaped head (cranium hulled
+  with a muzzle mass) blended in by a neck hull, big slightly concave ears
+  on the head's forward-upper sides (ahead of the chest's bulk, hanging as
+  free flaps),
+  shallow oval eyes, a trunk that hangs down and curls forward
+  (quadratic Bezier chain of hull'd spheres), legs that grow out of the
+  body's hip spheres (tangent hulls, so the thigh-to-body blend is one smooth
+  surface) down to flat soles and toe nails, plus optional tusks and a
   tufted tail.
 - **Settings:** `body_r` / `head_r` / `leg_r` and the body scale factors;
-  `ear_*` (`ear_flare` / `ear_tilt` swing and lean the ears);
-  `trunk_base_r` / `trunk_tip_r` / `trunk_curl` (0 hangs straight down,
-  1 curls the tip forward); `with_tusks` / `with_toenails` / `with_tail`
-  toggles.
-- Prints standing on four flat feet cut at Z = 0: brim on the feet, supports
-  under the belly. The render echoes the approximate overall size.
+  `foot_sink` (how flat/wide the soles are); `ear_*` (`ear_flare` /
+  `ear_tilt` swing and lean the ears, `ear_concave` dishes the outer face,
+  0 = flat); `trunk_base_r` / `trunk_tip_r` /
+  `trunk_curl` (0 hangs straight down, 1 curls the tip forward);
+  `with_tusks` / `with_toenails` / `with_tail` toggles.
+- Prints standing on four flat feet cut at Z = 0 (soles ~9.8 mm across at
+  the defaults); the toe nails reach Z = 0 and are cut flat too, so every
+  toe sits on the bed: brim on the feet, supports under the belly. The render
+  echoes the approximate overall size and sole width.
