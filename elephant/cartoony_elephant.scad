@@ -7,10 +7,11 @@
 //  A stylised, rounded elephant built entirely from spheres and capsule hulls,
 //  so the whole figurine is one smooth, watertight solid: an organic body
 //  (hull of chest/belly/rump/hip spheres), an egg-shaped head (cranium hulled
-//  with a muzzle mass) blended into the body by a neck hull, big flat ears,
-//  a trunk that hangs down and curls forward (a quadratic Bezier chain of
-//  hull'd spheres), legs that grow out of the body's hips down to flat soles
-//  and toe nails, plus optional tusks and a tufted tail.
+//  with a muzzle mass) blended into the body by a neck hull, big slightly
+//  concave ears,
+//  a trunk that hangs down and curls forward (a quadratic
+//  Bezier chain of hull'd spheres), legs that grow out of the body's hips down
+//  to flat soles and toe nails, plus optional tusks and a tufted tail.
 //
 //  PRINTING
 //    - Print as modelled, standing on its four flat feet (Z = 0).  The feet
@@ -25,7 +26,8 @@
 //      size; every knob below is in mm.
 //
 //  TUNING
-//    - `ear_flare` / `ear_tilt` swing and lean the ears.
+//    - `ear_flare` / `ear_tilt` swing and lean the ears; `ear_concave` dishes
+//      the outer face of each ear (0 = flat plates).
 //    - `trunk_curl` bends the trunk tip: 0 hangs it straight down, 1 curls it
 //      forward and up.
 //    - `foot_sink` sets the sole flatness: bigger = wider, flatter sole.
@@ -54,6 +56,7 @@ ear_t     = 0.26;  // ear thickness scale
 ear_h     = 1.05;  // ear height scale
 ear_flare = 18;    // degrees the ears swing out and back
 ear_tilt  = 10;    // degrees the ear tops lean outward
+ear_concave = 1.5; // dish depth (mm) scooped into the ear's outer face; 0 = flat
 
 // ---- trunk ------------------------------------------------------------------
 trunk_base_r = 5.5; // trunk radius where it meets the head
@@ -78,6 +81,7 @@ head_y  = body_ry * 0.80;          // head sits forward, over the chest
 head_z  = body_z + head_r * 0.47;  // head sits up, above the body
 foot_z  = leg_r - foot_sink;       // foot sphere centre height
 foot_r  = leg_r * 0.95;            // foot sphere radius
+ear_carve_r = ear_r * 2;           // carve sphere radius -> gentle, wide dish
 
 // ---- trunk curve (quadratic Bezier in the YZ plane) -------------------------
 function trunk_pt(t) =
@@ -134,10 +138,17 @@ module leg(lx, ly) {
 }
 
 module ear(side) {
-    translate([side * head_r * 0.85, head_y - head_r * 0.20, head_z + head_r * 0.05])
+    // Set on the head's forward-upper side, ahead of the chest's bulk, so the
+    // ears hang as free flaps framing the face instead of merging into the body.
+    translate([side * head_r * 0.85, head_y + head_r * 0.35, head_z + head_r * 0.15])
         rotate([0, side * ear_tilt, -side * ear_flare])
-            scale([ear_w, ear_t, ear_h])
-                sphere(r = ear_r);
+            difference() {
+                scale([ear_w, ear_t, ear_h]) sphere(r = ear_r);
+                // a big sphere scooped out of the outer face dishes the ear
+                // slightly concave, like a real ear
+                translate([0, ear_t * ear_r - ear_concave + ear_carve_r, 0])
+                    sphere(r = ear_carve_r);
+            }
 }
 
 module trunk() {
@@ -149,10 +160,12 @@ module trunk() {
         }
 }
 
+// Eyes: shallow vertical ovals set into the head — domes, not balls stuck on.
 module eyes() {
     for (side = [-1, 1])
-        translate([side * head_r * 0.44, head_y + head_r * 0.78, head_z + head_r * 0.28])
-            sphere(r = head_r * 0.18);
+        translate([side * head_r * 0.34, head_y + head_r * 0.76, head_z + head_r * 0.28])
+            scale([1.0, 0.78, 1.12])
+                sphere(r = head_r * 0.17);
 }
 
 module tusks() {
