@@ -29,19 +29,36 @@ project.
 - Prints upright, no supports; use a brim on the body. White/natural PLA
   glows best; lower `wall`/`glow_wall` toward 1.2 for more light transmission.
 
-### `simple/` — Jar and box with lid
+### `simple/` — Simple print-friendly jobs
 
-- **File:** `simple/scadsmith_simple_jar.scad`
-- Parametric circular container with lid: diamond-pattern wall, optional side
-  hole, optional hole in the lid.
-- **File:** `simple/simple_box.scad` — plain rectangular box with a slip-over
-  lid: hollow shell body (`BOX_W` × `BOX_L` × `HEIGHT`, `WALL`, `FLOOR`); the
-  lid is a plate whose skirt ring drops over the body's outside (`LID_RIM`
-  overhang per side, `LID_FIT` clearance, `LID_SKIRT` depth). The lid prints
-  plate-down with the skirt up and flips over the body in use.
-- **Selector:** `PRINT_PART` — `"body"`, `"lid"`, or `"both"` (both files).
-- Size via `RADIUS`, `HEIGHT`, `WALL`, `FLOOR`; pattern via `ROWS`,
-  `COLS_PER_ROW`, `ELEMENT_SIZE`; holes via `LID_HOLE_*` / `SIDE_HOLE_*`.
+Ten self-contained jobs in `simple/` (full knob list in `simple/README.md`);
+almost all print without supports as modelled.
+
+- **Files:** `scadsmith_simple_jar.scad` (circular jar with lid, diamond
+  wall, optional holes) and `simple_box.scad` (rectangular box with
+  slip-over lid) both take `PRINT_PART` = `"body"` / `"lid"` / `"both"`.
+- `simple_tray.scad` — shallow rounded-corner tray (`TRAY_W/L/H`, `WALL`,
+  `FLOOR`, `CORNER_R`).
+- `simple_bowl.scad` — round bowl with an outward taper (`BOWL_TOP_R`,
+  `BOWL_H`, `TAPER`, 0 = straight wall).
+- `simple_stacking_bin.scad` — stacking bin: a flush raised lip ring on the
+  top rim (`STACK_LIP` radial width, `STACK_H` proud) registers in a rabbet
+  milled entirely within the floor of the bin above. Asserts keep the rabbet
+  inside the floor and inside the wall, so the wall-to-floor joint is never
+  cut and the bin stays one solid; tune `STACK_FIT`.
+- `simple_planter.scad` — tapered pot with drainage hole plus optional
+  saucer; `PRINT_PART` = `"pot"` / `"saucer"` / `"both"`.
+- `simple_cup.scad` — straight-walled tumbler with an optional side handle
+  (`HANDLE`, `HANDLE_R`, `HANDLE_TUBE`); the loop's underside needs a
+  little support.
+- `simple_pen_cup.scad` — pen cup with an optional cross of internal
+  dividers (`DIVIDERS`, `DIVIDER_H`, `DIVIDER_T`).
+- `simple_wall_hook.scad` — back plate plus a quarter-arc hook that curves up
+  when the plate stands against the wall; prints plate-down, but the crook's
+  underside needs a little support (`SCREW_R` = screw-hole radius, 0 = none).
+- `simple_cable_clip.scad` — snap-on C-clip (`CABLE_D`, `CLIP_W`, `CLIP_T`,
+  `CLIP_GAP`); the mouth slot runs from the centre outward so its edges never
+  touch the inner circle tangentially; print in PETG/TPU so it flexes.
 
 ### `vent/` — Ceiling vent cover plate
 
