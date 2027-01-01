@@ -68,6 +68,30 @@ to a commit; project folders are independent (see `AGENTS.md`).
   `ceiling_vent_4down` (all slots `down`), STL+PNG each.
 - **`elephant/` renders** — `cartoony_elephant.png` (front-3/4) and
   `cartoony_elephant_side.png`, preview renders of the default model.
+- **`simple/` — eight new print-friendly jobs**: `simple_tray.scad` (shallow
+  rounded-corner tray), `simple_bowl.scad` (tapered round bowl),
+  `simple_stacking_bin.scad` (stacking bin: a flush lip ring on the top rim
+  registers in a rabbet milled entirely within the floor of the bin above;
+  asserts keep the rabbet inside the floor and wall so the bin stays one
+  solid), `simple_planter.scad` (tapered pot with drainage hole plus optional
+  saucer; `PRINT_PART` = `"pot"` / `"saucer"` / `"both"`), `simple_cup.scad`
+  (tumbler with optional side handle), `simple_pen_cup.scad` (pen cup with
+  optional cross dividers), `simple_wall_hook.scad` (back plate plus a
+  quarter-arc hook that curves up when the plate stands against the wall;
+  screw holes via `SCREW_R`) and `simple_cable_clip.scad` (snap-on C-clip;
+  the mouth slot runs from the centre outward so its edges never touch the
+  inner circle tangentially). All verified watertight single components
+  sitting on Z = 0 (the planter's `"both"` export is the intended two
+  pieces); a printability audit (45-degree overhang rule plus a vertical-ray
+  support test) found them support-free except the cup handle and the hook's
+  crook underside, which need a little support — documented per file.
+- **`simple/simple_jar.scad`** — new model: a plain cylindrical jar with a
+  slip-over lid (smooth wall, no pattern, no holes) — the minimal counterpart
+  to the decorative `scadsmith_simple_jar.scad`. Lid knobs `LID_T` (plate
+  thickness), `LID_SKIRT` (depth over the body), `LID_FIT` (per-side
+  clearance) and `LID_OVERHANG`; `PRINT_PART` = `"body"` / `"lid"` /
+  `"both"`. Prints support-free: body upright, lid plate-down with the skirt
+  standing up and flipped over the body in use.
 
 ### Changed
 
@@ -106,3 +130,7 @@ to a commit; project folders are independent (see `AGENTS.md`).
   an X-Y hole compensation of -0.1 mm (slicer precision settings, e.g. Bambu
   Studio) gave a good fit with real LEGO on the tested printer; printer-
   specific, so re-measure on your own printer.
+- **`simple/README.md` and `AGENTS.md`** — the README was rewritten to
+  document all eleven `simple/` jobs (knobs and print notes per file, and
+  which ones need a little support); the AGENTS `simple/` section now lists
+  the eight new jobs and the plain jar (count updated to eleven).
