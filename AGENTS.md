@@ -31,12 +31,15 @@ project.
 
 ### `simple/` — Simple print-friendly jobs
 
-Ten self-contained jobs in `simple/` (full knob list in `simple/README.md`);
+Eleven self-contained jobs in `simple/` (full knob list in `simple/README.md`);
 almost all print without supports as modelled.
 
-- **Files:** `scadsmith_simple_jar.scad` (circular jar with lid, diamond
-  wall, optional holes) and `simple_box.scad` (rectangular box with
+- **Files:** `scadsmith_simple_jar.scad` (decorative circular jar with lid,
+  diamond wall, optional holes) and `simple_box.scad` (rectangular box with
   slip-over lid) both take `PRINT_PART` = `"body"` / `"lid"` / `"both"`.
+- `simple_jar.scad` — plain cylindrical jar with a slip-over lid: smooth
+  wall, no pattern (`LID_T`, `LID_SKIRT`, `LID_FIT`, `LID_OVERHANG`); the
+  minimal counterpart to the decorative jar above.
 - `simple_tray.scad` — shallow rounded-corner tray (`TRAY_W/L/H`, `WALL`,
   `FLOOR`, `CORNER_R`).
 - `simple_bowl.scad` — round bowl with an outward taper (`BOWL_TOP_R`,

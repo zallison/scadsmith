@@ -19,6 +19,18 @@ beyond the body); pattern via `ROWS`, `COLS_PER_ROW`, `ELEMENT_SIZE`,
 `SIDE_HOLE_Z` / `SIDE_HOLE_ANGLE` (radius 0 = no hole; the side-hole angle
 runs around Z, 0 = +X, 90 = +Y, 180 = −X, 270 = −Y).
 
+## `simple_jar.scad` — plain jar
+
+The minimal jar: a smooth cylinder with a plain slip-over lid — no pattern,
+no holes, no bands. `RADIUS`, `HEIGHT`, `WALL`, `FLOOR`; lid via `LID_T`
+(plate thickness), `LID_SKIRT` (how deep it drops over the body), `LID_FIT`
+(per-side clearance), `LID_OVERHANG` (how far the plate reaches past the
+body radius). **Selector:** `PRINT_PART` = `"body"`, `"lid"` or `"both"`.
+Body prints upright; the lid prints plate-down with the skirt standing up
+and flips over the body in use — no supports either way. This is the plain
+counterpart to the decorative `scadsmith_simple_jar.scad` above, which keeps
+the diamond wall, bands and optional holes.
+
 ## `simple_box.scad` — rectangular box
 
 Plain rectangular box with a slip-over lid: hollow shell body (`BOX_W` ×
